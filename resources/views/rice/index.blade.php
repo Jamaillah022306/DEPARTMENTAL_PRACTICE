@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="page-header">
-    <h1>🍚 Rice Menu Management</h1>
+    <h1>Rice Menu Management</h1>
     <a href="{{ route('rice.create') }}" class="btn btn-primary">+ Add New Rice Item</a>
 </div>
 
@@ -32,11 +32,11 @@
                 </td>
                 <td>{{ $item->description ?? '—' }}</td>
                 <td class="actions">
-                    <a href="{{ route('rice.edit', $item) }}" class="btn btn-sm btn-warning">✏ Edit</a>
+                    <a href="{{ route('rice.edit', $item) }}" class="btn btn-sm btn-warning">Edit</a>
                     <form method="POST" action="{{ route('rice.destroy', $item) }}"
                           onsubmit="return confirm('Delete this rice item?')">
                         @csrf @method('DELETE')
-                        <button type="submit" class="btn btn-sm btn-danger">🗑 Delete</button>
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                     </form>
                 </td>
             </tr>

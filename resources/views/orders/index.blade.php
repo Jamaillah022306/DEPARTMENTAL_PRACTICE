@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="page-header">
-    <h1>📦 Order Management</h1>
+    <h1>Order Management</h1>
     <a href="{{ route('orders.create') }}" class="btn btn-primary">+ New Order</a>
 </div>
 
@@ -40,7 +40,7 @@
                 </td>
                 <td>{{ $order->created_at->format('M d, Y') }}</td>
                 <td>
-                    <a href="{{ route('orders.show', $order) }}" class="btn btn-sm btn-info">👁 View</a>
+                    <a href="{{ route('orders.show', $order) }}" class="btn btn-sm btn-info">View</a>
                 </td>
             </tr>
             @empty

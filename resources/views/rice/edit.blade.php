@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="page-header">
-    <h1>✏ Edit Rice Item</h1>
+    <h1>Edit Rice Item</h1>
     <a href="{{ route('rice.index') }}" class="btn btn-secondary">← Back to List</a>
 </div>
 
@@ -46,7 +46,7 @@
         </div>
 
         <div class="form-actions">
-            <button type="submit" class="btn btn-primary">💾 Update Rice Item</button>
+            <button type="submit" class="btn btn-primary">Update Rice Item</button>
             <a href="{{ route('rice.index') }}" class="btn btn-secondary">Cancel</a>
         </div>
     </form>

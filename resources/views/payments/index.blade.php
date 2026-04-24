@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="page-header">
-    <h1>💳 Payment History</h1>
+    <h1>Payment History</h1>
 </div>
 
 <div class="table-wrapper">
@@ -40,12 +40,12 @@
                     @if($payment->status === 'Unpaid')
                         <form method="POST" action="{{ route('payments.markPaid', $payment) }}">
                             @csrf @method('PATCH')
-                            <button type="submit" class="btn btn-sm btn-success">✅ Mark Paid</button>
+                            <button type="submit" class="btn btn-sm btn-success">Mark Paid</button>
                         </form>
                     @else
                         <form method="POST" action="{{ route('payments.markUnpaid', $payment) }}">
                             @csrf @method('PATCH')
-                            <button type="submit" class="btn btn-sm btn-warning">↩ Unpaid</button>
+                            <button type="submit" class="btn btn-sm btn-warning">Mark Unpaid</button>
                         </form>
                     @endif
                 </td>

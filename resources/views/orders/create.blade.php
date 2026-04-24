@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="page-header">
-    <h1>📦 Create New Order</h1>
+    <h1>Create New Order</h1>
     <a href="{{ route('orders.index') }}" class="btn btn-secondary">← Back to Orders</a>
 </div>
 
@@ -51,7 +51,7 @@
         </div>
 
         <div class="form-actions">
-            <button type="submit" class="btn btn-primary">📦 Place Order</button>
+            <button type="submit" class="btn btn-primary">Place Order</button>
             <a href="{{ route('orders.index') }}" class="btn btn-secondary">Cancel</a>
         </div>
     </form>

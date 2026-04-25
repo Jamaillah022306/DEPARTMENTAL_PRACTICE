@@ -51,34 +51,11 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .brand-icon {
-            width: 36px; height: 36px;
-            background: var(--brand);
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 18px;
-        }
-
         .brand-text {
             font-family: 'DM Serif Display', serif;
             font-size: 20px;
             color: var(--brand);
             letter-spacing: -0.3px;
-        }
-
-        .brand-sub {
-            font-size: 11px;
-            color: var(--muted);
-            margin-top: 1px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
         }
 
         .nav-section {
@@ -120,12 +97,6 @@
             color: var(--brand);
         }
 
-        .nav-item .nav-icon {
-            font-size: 16px;
-            width: 20px;
-            text-align: center;
-        }
-
         .sidebar-footer {
             padding: 16px 12px;
             border-top: 1px solid var(--border);
@@ -138,17 +109,6 @@
             padding: 8px;
             border-radius: 8px;
             margin-bottom: 8px;
-        }
-
-        .user-avatar {
-            width: 32px; height: 32px;
-            background: var(--brand);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff;
-            font-size: 13px;
-            font-weight: 600;
-            flex-shrink: 0;
         }
 
         .user-name {
@@ -189,27 +149,6 @@
             flex-direction: column;
         }
 
-        .topbar {
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 0 32px;
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .topbar-title {
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text);
-        }
-
-        .topbar-date {
-            font-size: 13px;
-            color: var(--muted);
-        }
-
         .page-content {
             padding: 32px;
             flex: 1;
@@ -246,25 +185,22 @@
 
 <aside class="sidebar">
     <div class="sidebar-brand">
-            <div>
-                <div class="brand-text">Rice Selling</div>
-            </div>
-        </a>
+        <div class="brand-text">Rice Selling</div>
     </div>
 
     <nav class="nav-section">
         <div class="nav-label">Main Menu</div>
         <a href="{{ route('dashboard') }}" class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-            <span class</span> Dashboard
+            Dashboard
         </a>
         <a href="{{ route('rice.index') }}" class="nav-item {{ request()->routeIs('rice.*') ? 'active' : '' }}">
-            <span class</span> Rice Menu
+            Rice Menu
         </a>
         <a href="{{ route('orders.index') }}" class="nav-item {{ request()->routeIs('orders.*') ? 'active' : '' }}">
-            <span class</span> Orders
+            Orders
         </a>
         <a href="{{ route('payments.index') }}" class="nav-item {{ request()->routeIs('payments.*') ? 'active' : '' }}">
-            <span class</span> Payments
+            Payments
         </a>
     </nav>
 
@@ -283,14 +219,13 @@
 </aside>
 
 <div class="main-wrap">
-    <header class="topbar">
-        <span class="topbar-title">@yield('title', 'Dashboard')</span>
-        <span class="topbar-date">{{ now()->format('l, F j, Y') }}</span>
-    </header>
-
     <main class="page-content">
         @if(session('success'))
-            <div class={{ session('success') }}</div>
+            <div class="alert alert-success">
+                <ul>
+                    <li>✅ {{ session('success') }}</li>
+                </ul>
+            </div>
         @endif
         @if($errors->any())
             <div class="alert alert-error">

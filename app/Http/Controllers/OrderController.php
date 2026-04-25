@@ -13,7 +13,8 @@ class OrderController extends Controller
     public function index()
     {
         $orders = Order::with(['riceItem', 'payment'])->latest()->paginate(10);
-        return view('orders.index', compact('orders'));
+        $riceItems = RiceItem::where('stock_quantity', '>', 0)->get();
+        return view('orders.index', compact('orders', 'riceItems'));
     }
 
     // Show form to create a new order
@@ -53,9 +54,9 @@ class OrderController extends Controller
 
         // Auto-create an Unpaid payment record
         Payment::create([
-            'order_id'   => $order->id,
-            'amount_paid'=> $total,
-            'status'     => 'Unpaid',
+            'order_id'    => $order->id,
+            'amount_paid' => $total,
+            'status'      => 'Unpaid',
         ]);
 
         return redirect()->route('orders.index')

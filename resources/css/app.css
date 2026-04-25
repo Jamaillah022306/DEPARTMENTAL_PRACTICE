@@ -160,7 +160,7 @@ a { text-decoration: none; color: inherit; }
 .data-table tbody tr:last-child td { border-bottom: none; }
 .data-table tbody tr:hover { background: #f9fbe7; }
 .text-center { text-align: center; color: var(--gray); padding: 2rem !important; }
-.actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.actions { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
 
 /* ── Badges ── */
 .badge {

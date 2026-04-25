@@ -13,13 +13,13 @@
     }
     .dash-header p { font-size: 14px; color: var(--muted); }
 
+    /* ── Stat Cards ── */
     .stats-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 16px;
         margin-bottom: 28px;
     }
-
     .stat-card {
         background: var(--surface);
         border: 1px solid var(--border);
@@ -27,190 +27,240 @@
         padding: 20px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 8px;
         transition: box-shadow 0.2s;
     }
-
     .stat-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-
-    .stat-card-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
     .stat-label {
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.6px;
         text-transform: uppercase;
         color: var(--muted);
     }
-
-    .stat-badge {
-        width: 32px; height: 32px;
-        border-radius: 8px;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 16px;
-    }
-
-    .badge-teal  { background: #E8F5EE; }
-    .badge-blue  { background: #EFF6FF; }
-    .badge-green { background: #F0FDF4; }
-    .badge-amber { background: #FFFBEB; }
-
     .stat-number {
-        font-size: 26px;
-        font-weight: 600;
+        font-size: 28px;
+        font-weight: 700;
         color: var(--text);
         letter-spacing: -0.5px;
         line-height: 1;
+        text-align: right;
     }
-
     .stat-sub {
-        font-size: 12px;
+        font-size: 11px;
         color: var(--muted);
+        text-align: right;
     }
 
-    /* Quick Actions */
-    .section-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 16px;
-    }
-
-    .section-title {
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--text);
-    }
-
-    .actions-grid {
+    /* ── Two Column Layout ── */
+    .dash-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 24px;
     }
 
-    .action-card {
+    /* ── Section Card ── */
+    .dash-card {
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 12px;
-        padding: 20px;
-        text-decoration: none;
+        overflow: hidden;
+    }
+    .dash-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+    }
+    .dash-card-header h3 { font-size: 14px; font-weight: 600; color: var(--text); }
+    .dash-card-header a { font-size: 12px; color: var(--brand); text-decoration: none; font-weight: 500; }
+    .dash-card-header a:hover { text-decoration: underline; }
+
+    /* ── Recent Orders Table ── */
+    .mini-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    .mini-table th {
+        padding: 10px 16px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: white;
+        background: #000000;
+        border-bottom: 1px solid var(--border);
+    }
+    .mini-table td {
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+        color: var(--text);
+    }
+    .mini-table tbody tr:last-child td { border-bottom: none; }
+    .empty-state {
+        padding: 32px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    /* ── Stock Levels ── */
+    .stock-list { padding: 0; }
+    .stock-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--border);
+        font-size: .88rem;
+    }
+    .stock-item:last-child { border-bottom: none; }
+    .stock-name { font-weight: 500; color: var(--text); }
+    .stock-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .stock-qty {
+        font-size: .82rem;
+        font-weight: 600;
+        padding: .2rem .65rem;
+        border-radius: 20px;
+    }
+    .stock-qty.critical { background: #fee2e2; color: #b91c1c; }
+    .stock-qty.warning  { background: #fef3c7; color: #92400e; }
+    .stock-qty.good     { background: #dcfce7; color: #15803d; }
+
+    /* ── Status badges in table ── */
+    .tbl-badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 20px;
+    }
+    .tbl-badge.paid   { background: #dcfce7; color: #15803d; }
+    .tbl-badge.unpaid { background: #fee2e2; color: #b91c1c; }
+    .tbl-badge.none   { background: #f3f4f6; color: #6b7280; }
+
+    /* ── Alert Banner ── */
+    .alert-banner {
         display: flex;
         align-items: center;
-        gap: 14px;
-        transition: all 0.15s;
-    }
-
-    .action-card:hover {
-        border-color: var(--brand-mid);
-        background: var(--brand-light);
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(29, 106, 74, 0.1);
-    }
-
-    .action-icon {
-        width: 44px; height: 44px;
+        gap: 10px;
+        background: #fef3c7;
+        border: 1px solid #fde68a;
         border-radius: 10px;
-        background: var(--brand-light);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 20px;
-        flex-shrink: 0;
-    }
-
-    .action-card:hover .action-icon {
-        background: rgba(255,255,255,0.7);
-    }
-
-    .action-text strong {
-        display: block;
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text);
-        margin-bottom: 2px;
-    }
-
-    .action-text span {
-        font-size: 12px;
-        color: var(--muted);
+        padding: 12px 16px;
+        font-size: 13px;
+        color: #92400e;
+        margin-bottom: 20px;
     }
 </style>
 
+{{-- Header --}}
 <div class="dash-header">
     <h1>Good day, {{ Auth::user()->name }}!</h1>
     <p>Here's what's happening with your rice business today.</p>
 </div>
 
+{{-- Low Stock Alert --}}
+@if($lowStockItems->count() > 0)
+<div class="alert-banner">
+    ⚠️ <strong>Low Stock Alert:</strong>&nbsp;
+    {{ $lowStockItems->count() }} rice item(s) are running low on stock. Check inventory below.
+</div>
+@endif
+
 {{-- Stats --}}
 <div class="stats-grid">
     <div class="stat-card">
-        <div class="stat-card-top">
-            <span class="stat-label">Rice Products</span>
-        </div>
-        <div>
-            <div class="stat-number">{{ $totalRiceItems }}</div>
-            <div class="stat-sub">Items in catalog</div>
-        </div>
+        <span class="stat-label">Rice Products</span>
+        <div class="stat-number">{{ $totalRiceItems }}</div>
     </div>
-
     <div class="stat-card">
-        <div class="stat-card-top">
-            <span class="stat-label">Total Orders</span>
-        </div>
-        <div>
-            <div class="stat-number">{{ $totalOrders }}</div>
-            <div class="stat-sub">All time orders</div>
-        </div>
+        <span class="stat-label">Total Orders</span>
+        <div class="stat-number">{{ $totalOrders }}</div>
     </div>
-
     <div class="stat-card">
-        <div class="stat-card-top">
-            <span class="stat-label">Total Paid</span>
-        </div>
-        <div>
-            <div class="stat-number">₱{{ number_format($totalPaid, 2) }}</div>
-            <div class="stat-sub">Collected revenue</div>
-        </div>
+        <span class="stat-label">Total Paid</span>
+        <div class="stat-number">₱{{ number_format($totalPaid, 2) }}</div>
     </div>
-
     <div class="stat-card">
-        <div class="stat-card-top">
-            <span class="stat-label">Unpaid</span>
-        </div>
-        <div>
-            <div class="stat-number">₱{{ number_format($totalUnpaid, 2) }}</div>
-            <div class="stat-sub">Pending collection</div>
-        </div>
+        <span class="stat-label">Unpaid</span>
+        <div class="stat-number" style="color: #b91c1c;">₱{{ number_format($totalUnpaid, 2) }}</div>
     </div>
 </div>
 
-{{-- Quick Actions --}}
-<div class="section-header">
-    <span class="section-title">Quick Actions</span>
-</div>
+{{-- Recent Orders + Stock Levels --}}
+<div class="dash-grid">
 
-<div class="actions-grid">
-    <a href="{{ route('rice.create') }}" class="action-card">
-        <div class="action-text">
-            <strong>Add Rice Item</strong>
-            <span>Add new product to catalog</span>
+    {{-- Recent Orders --}}
+    <div class="dash-card">
+        <div class="dash-card-header">
+            <h3>Recent Orders</h3>
         </div>
-    </a>
+        @if($recentOrders->count() > 0)
+        <table class="mini-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Rice</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($recentOrders as $order)
+                <tr>
+                    <td>
+                        <a href="{{ route('orders.show', $order) }}" style="color: var(--brand); font-weight: 600; text-decoration: none;">
+                            #{{ $order->id }}
+                        </a>
+                    </td>
+                    <td>{{ $order->riceItem->name ?? 'N/A' }}</td>
+                    <td>{{ $order->quantity_kg }} kg</td>
+                    <td>₱{{ number_format($order->total_amount, 2) }}</td>
+                    <td>
+                        @if($order->payment)
+                            @if($order->payment->status === 'Paid')
+                                <span class="tbl-badge paid">Paid</span>
+                            @else
+                                <span class="tbl-badge unpaid">Unpaid</span>
+                            @endif
+                        @else
+                            <span class="tbl-badge none">—</span>
+                        @endif
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+        @else
+        <div class="empty-state">No orders yet.</div>
+        @endif
+    </div>
 
-    <a href="{{ route('orders.create') }}" class="action-card">
-        <div class="action-text">
-            <strong>New Order</strong>
-            <span>Create a customer order</span>
+    {{-- Stock Levels --}}
+    <div class="dash-card">
+        <div class="dash-card-header">
+            <h3>Rice Stock Levels</h3>
         </div>
-    </a>
-
-    <a href="{{ route('payments.index') }}" class="action-card">
-        <div class="action-text">
-            <strong>View Payments</strong>
-            <span>Track payment records</span>
+        @if($riceItems->count() > 0)
+        <div class="stock-list">
+            @foreach($riceItems as $item)
+            @php
+                $level = $item->stock_quantity <= 10 ? 'critical' : ($item->stock_quantity <= 25 ? 'warning' : 'good');
+            @endphp
+            <div class="stock-item">
+                <div>
+                    <div class="stock-name">{{ $item->name }}</div>
+                    <div class="stock-meta">₱{{ number_format($item->price_per_kg, 2) }} / kg</div>
+                </div>
+                <span class="stock-qty {{ $level }}">{{ $item->stock_quantity }} kg</span>
+            </div>
+            @endforeach
         </div>
-    </a>
+        @else
+        <div class="empty-state">No rice items found.</div>
+        @endif
+    </div>
 </div>
 @endsection
